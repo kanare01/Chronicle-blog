@@ -1,0 +1,35 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Libre Baskerville", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-[#fdfcfb] text-stone-900 transition-colors duration-300;
+  }
+  
+  html.dark body {
+    @apply bg-stone-950 text-stone-100;
+  }
+}
+
+.markdown-body {
+  @apply prose prose-stone max-w-none dark:prose-invert;
+  @apply font-serif leading-relaxed;
+}
+
+.markdown-body h1, .markdown-body h2, .markdown-body h3 {
+  @apply font-sans font-bold tracking-tight text-stone-900 dark:text-stone-100 mt-8 mb-4;
+}
+
+.markdown-body p {
+  @apply mb-6;
+}
+
+.reading-progress {
+  @apply fixed top-0 left-0 h-1 bg-stone-900 dark:bg-stone-100 z-[100] transition-all duration-100;
+}
